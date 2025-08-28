@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Nightstand + Headboard</title>
+  <style>
+    .colors { margin: 10px 0; }
+    button { margin: 5px; padding: 6px 12px; cursor: pointer; }
+    img { max-width: 300px; display: block; margin-bottom: 20px; }
+  </style>
+</head>
+<body>
+
+  <!-- Main product image -->
+  <img id="mainImage" src="images/ns_white_hb_grey.jpg" alt="Product">
+
+  <!-- Nightstand color buttons -->
+  <div class="colors">
+    <span>Select Nightstand Colour:</span>
+    <button onclick="changeNightstand('white')">White</button>
+    <button onclick="changeNightstand('sonama')">Sonama Oak</button>
+  </div>
+
+  <!-- Headboard color buttons -->
+  <div class="colors">
+    <span>Select Headboard Colour:</span>
+    <button onclick="changeHeadboard('grey')">Grey</button>
+    <button onclick="changeHeadboard('teal')">Teal</button>
+    <button onclick="changeHeadboard('mink')">Mink</button>
+    <button onclick="changeHeadboard('blue')">Blue</button>
+  </div>
+
+  <script>
+    let nightstand = "white";   // default nightstand
+    let headboard = "grey";     // default headboard
+
+    function updateImage() {
+      document.getElementById("mainImage").src = `images/ns_${nightstand}_hb_${headboard}.jpg`;
+    }
+
+    function changeNightstand(color) {
+      nightstand = color;
+      updateImage();
+    }
+
+    function changeHeadboard(color) {
+      headboard = color;
+      updateImage();
+    }
+  </script>
+
+</body>
+</html>
